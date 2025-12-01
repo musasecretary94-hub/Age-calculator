@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <style>
+        body{
+            font-family: sans-serif;
+            text-align: center;
+            padding: 70px;
+              background: linear-gradient(90deg, #1af012, #11a70c, #0c7708);
+        }
+        input{
+            padding: 20px;
+            font-size: 20px;
+            color: azure;
+            border-radius: 10px;
+           background: #1af012;
+            border: 2px solid #fff;
+        }
+        button{
+            padding: 12px 22px;
+            margin-top: 12px;
+            cursor: pointer;
+            background: #fff;
+            border-radius: 14px;
+            color: #1af012;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        #result{
+            margin-top: 22px;
+            font-size: 1.4rem;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: #fff;">Age Calculator</h1>
+    <input type="date" id="dob">
+    <button onclick="calculateAge()">Calculate Age</button>
+    <div id="result"></div>
+    <script>    
+       /*
+     function calculateAge(){
+            const dob = new Date(document.getElementById('dob').value);
+            const now = new Date();
+            const diff = now - dob;
+            if (isNaN(diff)){
+                document.getElementById('result').textContent = "Please select a valid date.";
+                return;
+            }
+            const ageDate = new Date (diff);
+            const years = ageDate.getUTCFullYear() - 1970;
+            const months = ageDate.getUTCMonth ();
+            const days = ageDate.getUTCDate() - 1;
+            document.getElementById('result').textContent = `You are ${years} years, ${months} months, ${days} days old.`;
+   
+     } 
+       */  
+      function calculateAge(){
+        const dob = new Date(document.getElementById("dob").value);
+        const now = new Date();
+        const diff = now - dob;
+
+        if(isNaN(diff)){
+            document.getElementById("result").textContent = "Please select  a date";
+            return;
+        }
+
+            const ageDate = new Date(diff);
+            const years = ageDate.getUTCFullYear() - 1970;
+            const months = ageDate.getUTCMonth();
+            const days = ageDate.getUTCDate() - 1;
+            document.getElementById("result").textContent = 
+            `You are ${years} years, ${months} months and ${days} days.`;
+      }
+    </script>
+</body>
+</html>
